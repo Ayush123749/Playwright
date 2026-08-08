@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raw Data Validator</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: #f4f7fb;
+        color: #1f2937;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 24px;
+      }
+
+      .card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        padding: 24px;
+      }
+
+      h1 {
+        margin-top: 0;
+        margin-bottom: 8px;
+      }
+
+      p {
+        margin-top: 0;
+        color: #4b5563;
+      }
+
+      .summary {
+        display: inline-block;
+        margin: 12px 0 20px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: #dbeafe;
+        color: #1d4ed8;
+        font-weight: 700;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: left;
+        font-size: 14px;
+      }
+
+      th {
+        background: #eff6ff;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1>Raw Data Table</h1>
+        <p>Simple local page for Playwright validation testing.</p>
+        <div class="summary" data-testid="record-count">Loading records...</div>
+        <div class="table-wrap">
+          <table aria-label="Raw data table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>City</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      async function loadTable() {
+        const response = await fetch('/data.json');
+        const rows = await response.json();
+        const body = document.getElementById('table-body');
+        const count = document.querySelector('[data-testid="record-count"]');
+
+        count.textContent = 'Total Records: ' + rows.length;
+
+        rows.forEach(function (item) {
+          const row = document.createElement('tr');
+          row.innerHTML =
+            '<td>' + item.id + '</td>' +
+            '<td data-column="name">' + item.name + '</td>' +
+            '<td data-column="email">' + item.email + '</td>' +
+            '<td data-column="phone">' + item.phone + '</td>' +
+            '<td data-column="city">' + item.city + '</td>';
+          body.appendChild(row);
+        });
+      }
+
+      loadTable();
+    </script>
+  </body>
+</html>
